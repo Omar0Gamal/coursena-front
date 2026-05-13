@@ -1,5 +1,7 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Link } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
+import { Zap } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import ProtectedRoute from "./components/common/ProtectedRoute";
 
 import HomePage from "./pages/HomePage";
@@ -66,8 +68,19 @@ function App() {
           </Route>
 
           <Route path="*" element={
-            <div className="flex items-center justify-center h-[80vh]">
-              <h1 className="text-2xl font-bold">404 - Page Not Found</h1>
+            <div className="flex flex-col items-center justify-center h-[70vh] space-y-6">
+              <div className="h-24 w-24 rounded-[2rem] bg-primary/10 flex items-center justify-center animate-bounce">
+                <Zap className="h-12 w-12 text-primary" />
+              </div>
+              <div className="text-center space-y-2">
+                <h1 className="text-4xl font-black tracking-tighter">404 - Lost in Space?</h1>
+                <p className="text-muted-foreground font-medium">The page you're looking for doesn't exist.</p>
+              </div>
+              <Link to="/">
+                <Button size="lg" className="rounded-2xl h-14 px-8 font-bold shadow-xl shadow-primary/20">
+                  Return to Safety
+                </Button>
+              </Link>
             </div>
           } />
         </Routes>

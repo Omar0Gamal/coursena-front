@@ -31,12 +31,14 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center justify-between mx-auto px-4">
+    <header className="sticky top-0 z-50 w-full border-b glass">
+      <div className="container flex h-20 items-center justify-between mx-auto px-6">
         <div className="flex items-center gap-2">
-          <Link to={getDashboardPath()} className="flex items-center space-x-2">
-            <GraduationCap className="h-8 w-8 text-primary" />
-            <span className="inline-block font-bold text-xl tracking-tight">
+          <Link to={getDashboardPath()} className="flex items-center space-x-2 group">
+            <div className="h-10 w-10 rounded-xl bg-primary flex items-center justify-center group-hover:rotate-6 transition-transform">
+              <GraduationCap className="h-6 w-6 text-primary-foreground" />
+            </div>
+            <span className="inline-block font-black text-2xl tracking-tighter">
               COURSENA
             </span>
           </Link>
